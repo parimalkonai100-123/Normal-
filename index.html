@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chetana Shiksha Niketan - Portal</title>
+    <style>
+        /* === এখানে সব CSS কোড একসাথে দেওয়া আছে === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f9ff;
+            color: #2b4c7e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(91, 155, 213, 0.15);
+            border: 1px solid #bcdcfd;
+            transition: all 0.3s ease;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-header h2 {
+            font-size: 24px;
+            color: #2b4c7e;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .brand-header p {
+            font-size: 14px;
+            color: #8bb8e8;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #5b9bd5;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1px solid #bcdcfd;
+            border-radius: 6px;
+            background-color: #fcfdfe;
+            color: #2b4c7e;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #5b9bd5;
+            box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background-color: #5b9bd5;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(91, 155, 213, 0.2);
+        }
+
+        button:hover {
+            background-color: #2b4c7e;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            color: #5b9bd5;
+            border: 1px solid #bcdcfd;
+            margin-top: 15px;
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f4f9ff;
+            color: #2b4c7e;
+        }
+
+        #profile-details {
+            background-color: #f4f9ff;
+            border: 1px solid #cce3fc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #bcdcfd;
+            padding-bottom: 8px;
+        }
+
+        .detail-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .detail-item span.label {
+            font-size: 12px;
+            color: #8bb8e8;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .detail-item span.value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2b4c7e;
+        }
+
+        #error-msg {
+            color: #d9534f;
+            background-color: #fdf2f2;
+            border: 1px solid #f8d7da;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="card" id="login-card">
+            <div class="brand-header">
+                <h2>Student Portal</h2>
+                <p>Sign in to access your profile details</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                
+                <button type="submit">Sign In</button>
+            </form>
+            
+            <div id="error-msg"></div>
+        </div>
+
+        <div class="card hidden" id="dashboard-card">
+            <div class="brand-header">
+                <h2>Welcome Back</h2>
+                <p>Chetana Shiksha Niketan Database Connection</p>
+            </div>
+            
+            <div id="profile-details">
+                </div>
+            
+            <button class="btn-secondary" id="logout-btn">Log Out</button>
+        </div>
+
+    </div>
+
+    <script>
+        // === এখানে সব JavaScript কোড একসাথে দেওয়া আছে ===
+        
+        // ⚠️ CRITICAL: Replace this with your live hosted API URL (Render/Railway)
+        const BACKEND_URL = 'https://your-backend-service.onrender.com';
+
+        const loginForm = document.getElementById('login-form');
+        const loginCard = document.getElementById('login-card');
+        const dashboardCard = document.getElementById('dashboard-card');
+        const errorMsg = document.getElementById('error-msg');
+        const profileDetails = document.getElementById('profile-details');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const usernameInput = document.getElementById('username').value.trim();
+            const passwordInput = document.getElementById('password').value;
+            
+            errorMsg.style.display = 'none';
+            errorMsg.innerText = "";
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/api/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 
+                        username: usernameInput, 
+                        password: passwordInput 
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    loginCard.classList.add('hidden');
+                    dashboardCard.classList.remove('hidden');
+                    
+                    profileDetails.innerHTML = `
+                        <div class="detail-item">
+                            <span class="label">Full Name</span>
+                            <span class="value">${escapeHtml(data.profile.name)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Email Address</span>
+                            <span class="value">${escapeHtml(data.profile.email)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Account Status / Role</span>
+                            <span class="value">${escapeHtml(data.profile.role)}</span>
+                        </div>
+                    `;
+                } else {
+                    showError(data.message || "Invalid account credentials entered.");
+                }
+
+            } catch (error) {
+                console.error("Network error:", error);
+                showError("Cannot communicate with backend server. Check your deployment status or CORS parameters.");
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            window.location.reload();
+        });
+
+        function showError(message) {
+            errorMsg.innerText = message;
+            errorMsg.style.display = 'block';
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;")
+                      .replace(/</g, "&lt;")
+                      .replace(/>/g, "&gt;")
+                      .replace(/"/g, "&quot;")
+                      .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
